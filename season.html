@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season | Fresh Benguet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo"><img src="BENGUET FRESH.PNG" alt="Fresh Benguet logo"></div>
+    <div class="brand">FRESH<br>BENGUET</div>
+    <form class="search" onsubmit="return false"><input type="search" placeholder="Search" aria-label="Search"><button aria-label="Search">&#128269;</button></form>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="season.html" class="active">Season</a>
+    <a href="farmers.html">Farmers</a>
+    <a href="crops.html">Crops</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="guide.html">Guide</a>
+    <a href="about.html#faq">FAQ</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<section id="season">
+  <div class="wrap">
+    <h2>What's In Season?</h2>
+    <p class="sub">Check our seasonal calendar to know what's fresh in Benguet!</p>
+    <div class="season-grid">
+      <div class="table">
+        <div class="th"></div>
+        <div class="row" tabindex="0" data-name="Cabbage" data-info="Crisp, dense heads grown in Benguet's cool climate. Look for firm, heavy heads with bright leaves." data-img="cab.jpg">CABBAGE <span class="pill">PEAK SEASON</span></div>
+        <div class="row" tabindex="0" data-name="Strawberries" data-info="La Trinidad's signature fruit. Buy bright red berries and keep them refrigerated and unwashed." data-img="straw.jpg">STRAWBERRIES <span class="pill">PEAK SEASON</span></div>
+        <div class="row" tabindex="0" data-name="Potatoes" data-info="Firm, earthy potatoes that keep well. Store them in a cool, dark place." data-img="patato.jpg">POTATOES <span class="pill">PEAK SEASON</span></div>
+        <div class="row" tabindex="0" data-name="Carrots" data-info="Sweet, crunchy carrots from the highlands. Choose firm, smooth roots." data-img="Carrot.PNG">CARROTS <span class="pill">PEAK SEASON</span></div>
+      </div>
+      <div class="ph" id="season-view">
+        <!-- Each row's data-img="" above sets the picture shown here -->
+        <img id="season-img" alt="" hidden>
+        <div class="season-text">
+          <h3 id="season-name">What's fresh?</h3>
+          <p id="season-info">Hover over a fruit or vegetable to see its picture and details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>&copy; Fresh Benguet &mdash; Buy local, support Benguet farmers.</footer>
+<script>
+// Season rows: show image + info in the panel on hover (or tap/focus)
+function showCrop(row){
+  document.getElementById('season-name').textContent=row.dataset.name;
+  document.getElementById('season-info').textContent=row.dataset.info;
+  const img=document.getElementById('season-img');
+  if(row.dataset.img){img.src=row.dataset.img;img.alt=row.dataset.name;img.hidden=false}else{img.hidden=true}
+}
+document.querySelectorAll('.table .row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>showCrop(r));
+  r.addEventListener('focus',()=>showCrop(r));
+  r.addEventListener('click',()=>showCrop(r));
+});
+</script>
+</body>
+</html>

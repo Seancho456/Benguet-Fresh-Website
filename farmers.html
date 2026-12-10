@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmers | Fresh Benguet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo"><img src="BENGUET FRESH.PNG" alt="Fresh Benguet logo"></div>
+    <div class="brand">FRESH<br>BENGUET</div>
+    <form class="search" onsubmit="return false"><input type="search" placeholder="Search" aria-label="Search"><button aria-label="Search">&#128269;</button></form>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="season.html">Season</a>
+    <a href="farmers.html" class="active">Farmers</a>
+    <a href="crops.html">Crops</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="guide.html">Guide</a>
+    <a href="about.html#faq">FAQ</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<section id="farmers">
+  <div class="wrap">
+    <h2>Find Farmers and Markets</h2>
+    <p class="sub">Locate local farmers, stalls, and markets near you</p>
+    <div class="farm-grid">
+      <div class="ph"><iframe id="map" title="Map of Benguet markets" src="https://www.google.com/maps?q=La+Trinidad+Trading+Post,+Benguet&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="list">
+        <a href="#" data-q="La+Trinidad+Trading+Post,+Benguet">La Trinidad<br>6:00 to 8:00</a>
+        <a href="#" data-q="La+Trinidad+Strawberry+Farm,+Benguet">La Trinidad<br>6:00 to 8:00</a>
+        <a href="#" data-q="La+Trinidad+Public+Market,+Benguet">La Trinidad<br>6:00 to 8:00</a>
+        <a href="#" data-q="Baguio+City+Public+Market">Baguio<br>6:00 to 8:00</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>&copy; Fresh Benguet &mdash; Buy local, support Benguet farmers.</footer>
+<script>
+// Click a market to show it on the Google map
+document.querySelectorAll('.list a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.getElementById('map').src='https://www.google.com/maps?q='+a.dataset.q+'&output=embed';
+}));
+</script>
+</body>
+</html>
